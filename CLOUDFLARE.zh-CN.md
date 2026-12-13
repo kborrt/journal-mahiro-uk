@@ -2,7 +2,7 @@
 
 目标：[kborrt/journal-mahiro-uk](https://github.com/kborrt/journal-mahiro-uk) 的 `main` 分支 → Workers + Static Assets + D1 → `https://journal.kborrt.shop`。无需 Docker、Pages 或 R2。
 
-> 首次发布前，先创建 D1 并填写真实 UUID。仓库内的 `REPLACE_WITH_D1_DATABASE_ID` 只是占位符。已有同名资源时先确认归属及用途，避免覆盖其他应用。以下步骤由你在自己的账号执行。
+> 仓库已填入 D1 数据库 ID。首次发布前，核对 Cloudflare 账号和数据库，按第 3 节执行迁移，无需重复建库或提交配置。
 
 ## 1. 准备账号和终端
 
@@ -25,11 +25,9 @@ npx wrangler whoami
 
 浏览器完成登录，核对目标账户。若有多个账号，按 Wrangler 提示选择域名所在账号。后续命令均在同一目录执行，出错先停止。
 
-## 2. 创建并绑定 D1
+## 2. 核对现有 D1 绑定
 
-在控制台进入 **Storage & databases → D1 SQL Database → Create Database**（界面名称可能略有不同），名称填 `kborrt-journal`。创建后在数据库概览复制 **Database ID**，不是 Account ID、Zone ID 或 API Token。已有同名 Journal 数据库时直接打开核对，先备份。
-
-编辑根目录 [wrangler.jsonc](wrangler.jsonc)，只将 `REPLACE_WITH_D1_DATABASE_ID` 替换成复制的 UUID，保留双引号。检查：
+在控制台进入 **Storage & databases → D1 SQL Database → kborrt-journal**，将概览中的 **Database ID** 与 [wrangler.jsonc](wrangler.jsonc) 中的 `database_id` 比对。若不一致，请先核实账号和数据库，再执行迁移。已有数据时先备份。
 
 | 项目 | 值 |
 |---|---|
@@ -62,13 +60,9 @@ npx wrangler d1 migrations list kborrt-journal --remote
 
 首次空库应执行 `0001` 至 `0007` 共 7 份迁移，最后应无待执行项。可在 D1 的 Console 执行 `SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;`，确认包含 `users`、`sessions`、`vaults` 和 `passkeys` 等 11 张业务表，另有系统及迁移记录表。请勿再逐个手动导入 SQL。
 
-确认无误后，保存配置到 GitHub，并首次发布（若已启用自动部署，推送即触发构建，跳过最后一条命令）：
+确认迁移完成后，执行首次发布。若已通过 Workers Builds 自动发布同一提交，直接进行上线验收：
 
 ```sh
-git diff -- wrangler.jsonc
-git add wrangler.jsonc
-git commit -m "Bind Journal to my Cloudflare D1 database"
-git push origin main
 npx wrangler deploy
 ```
 

@@ -47,8 +47,7 @@
     {
       "binding": "DB",
       "database_name": "kborrt-journal",
-      // Replace before deployment; see CLOUDFLARE.zh-CN.md.
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "f3ea1c01-a0f1-4f60-9984-08715ee26d2c",
       "migrations_dir": "migrations"
     }
   ],
