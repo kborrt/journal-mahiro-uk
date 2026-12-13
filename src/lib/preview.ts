@@ -30,8 +30,8 @@ import { cnHidesDose } from './cnControlled';
 
 export const SITE = {
     name: 'Oyama Journal',
-    host: 'journal.mahiro.uk',
-    origin: 'https://journal.mahiro.uk',
+    host: 'journal.kborrt.shop',
+    origin: 'https://journal.kborrt.shop',
     tagline: 'Doses, durations and what not to mix',
 };
 

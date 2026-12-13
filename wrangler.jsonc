@@ -1,9 +1,9 @@
 // The site on Cloudflare: a Worker that serves the built files in ./dist.
 // Build first (npm run build), then deploy with `npx wrangler deploy`.
 {
-  "name": "journal-mahiro-uk",
+  "name": "kborrt-journal",
   "compatibility_date": "2026-10-23",
-  // Keep the journal-mahiro-uk.oyamasmirnona.workers.dev address answering too.
+  // Also enable the account's workers.dev address.
   "workers_dev": true,
   // Pages go through the Worker first, which writes each one's own title,
   // description and preview card into the HTML (worker/index.ts). Files
@@ -42,12 +42,13 @@
   // Accounts: who they are, their signed-in devices, and each one's journal,
   // encrypted in the browser before it's sent (worker/api.ts). The tables
   // are made by the files in migrations/:
-  //   npx wrangler d1 migrations apply oyama-journal --remote
+  //   npx wrangler d1 migrations apply kborrt-journal --remote
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "oyama-journal",
-      "database_id": "0dfe8b13-4613-4736-9fd7-e4ea38b1f2b7",
+      "database_name": "kborrt-journal",
+      // Replace before deployment; see CLOUDFLARE.zh-CN.md.
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
       "migrations_dir": "migrations"
     }
   ],
@@ -68,9 +69,6 @@
   // Every address the site answers on. Cloudflare makes the DNS records and
   // the certificates for these itself.
   "routes": [
-    { "pattern": "journal.mahiro.uk", "custom_domain": true },
-    { "pattern": "n55.mahiro.uk", "custom_domain": true },
-    { "pattern": "od.mahiro.uk", "custom_domain": true },
-    { "pattern": "trip.mahiro.uk", "custom_domain": true }
+    { "pattern": "journal.kborrt.shop", "custom_domain": true }
   ]
 }

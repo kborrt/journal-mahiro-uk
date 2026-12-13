@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ORIGIN = 'https://journal.mahiro.uk';
+const ORIGIN = 'https://journal.kborrt.shop';
 const index = JSON.parse(await fs.readFile(path.join(ROOT, 'public/data/index.json'), 'utf8'));
 const kinds = [...new Set(index.map(e => e.category))];
 const today = new Date().toISOString().slice(0, 10);

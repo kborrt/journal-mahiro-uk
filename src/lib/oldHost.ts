@@ -2,12 +2,12 @@ import { LOCKED_KEYS } from './kv';
 
 /* od.mahiro.uk and trip.mahiro.uk are closing: their names read as if the
    site were about overdosing or tripping, which it isn't. A visitor with
-   nothing kept there is sent on to journal.mahiro.uk. One with a journal
+   nothing kept there is sent on to journal.kborrt.shop. One with a journal
    there stays, with a line saying to export it and import it at the new
    address, since what's kept on a device belongs to the address it was
    kept under and can't be carried across by the site. */
 
-export const NEW_HOME = 'https://journal.mahiro.uk';
+export const NEW_HOME = 'https://journal.kborrt.shop';
 
 /** Whether this is one of the addresses that are closing. */
 export const onOldHost = () => /^(od|trip)\./.test(window.location.hostname);

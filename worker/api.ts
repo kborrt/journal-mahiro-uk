@@ -469,7 +469,7 @@ function recoveryOf(b: Record<string, unknown>): { auth: string; key: Wrapped } 
 /** The addresses the site answers on. Passkeys are made for the first, and
  *  the others may use them too: it names them at /.well-known/webauthn
  *  (worker/index.ts). */
-export const PASSKEY_HOSTS = ['journal.mahiro.uk', 'n55.mahiro.uk', 'od.mahiro.uk', 'trip.mahiro.uk'];
+export const PASSKEY_HOSTS = ['journal.kborrt.shop'];
 
 /** Who a passkey is for, from where the request came: the relying party's
  *  id, and the origin the browser must say it was on. Null where passkeys

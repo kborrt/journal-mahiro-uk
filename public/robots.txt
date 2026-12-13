@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://journal.mahiro.uk/sitemap.xml
+Sitemap: https://journal.kborrt.shop/sitemap.xml

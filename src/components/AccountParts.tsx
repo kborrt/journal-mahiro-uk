@@ -285,7 +285,7 @@ export function RecoveryKeyShow({ code, username, fresh, onDone }: { code: strin
                         tr('Username: {0}', { 0: username }),
                         tr('Recovery key: {0}', { 0: code }),
                         '',
-                        tr('If you forget your password, this sets a new one at journal.mahiro.uk, in'),
+                        tr('If you forget your password, this sets a new one at journal.mahiro.uk, in').replace('journal.mahiro.uk', window.location.host),
                         tr('Settings, Account, Forgot your password. Keep it somewhere safe and private.'),
                         tr('Without your password or this key, nobody can open your journal, not even'),
                         tr('the server.'),

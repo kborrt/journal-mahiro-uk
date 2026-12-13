@@ -167,7 +167,7 @@ function AppContent() {
                 {onOldHost() && (
                     <p className="shrink-0 px-4 py-2 text-xs text-center border-b-(length:--hairline) border-[var(--border)]">
                         {tr('This address is closing. Export your journal in Settings, then import it at ')}
-                        <a href={NEW_HOME}>journal.mahiro.uk</a>
+                        <a href={NEW_HOME}>{new URL(NEW_HOME).hostname}</a>
                     </p>
                 )}
 
